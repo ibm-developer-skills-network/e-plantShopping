@@ -11,7 +11,7 @@ const CartItem = ({ onContinueShopping }) => {
   //Task 3.1
   const calculateTotalAmount = () => {
     return cart.reduce((accumulator, curr) => 
-                {accumulator + parseFloat(curr.cost.substring(1)) * curr.quantity}, 0);
+                accumulator + parseFloat(curr.cost.substring(1)) * curr.quantity, 0);
   };
   //Task 3.2
   const handleContinueShopping = (e) => {
@@ -50,7 +50,7 @@ const CartItem = ({ onContinueShopping }) => {
   return (
     <div className="cart-container">
       <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
-      <div>
+      <div style={{maxHeight:"70vh", overflowY:"auto"}}>
         {cart.map(item => (
           <div className="cart-item" key={item.name}>
             <img className="cart-item-image" src={item.image} alt={item.name} />
@@ -68,7 +68,9 @@ const CartItem = ({ onContinueShopping }) => {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '20px', color: 'black' }} className='total_cart_amount'></div>
+      <div style={{ marginTop: '20px', color: 'black' }} className='total_cart_amount'>
+        {/* Ignoring this for now  */}
+      </div>
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
