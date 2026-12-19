@@ -261,6 +261,9 @@ function ProductList({ onHomeClick }) {
       : 0;
 
     }
+    const isItemInCart = (plantName) => {
+        return cartItems.some((item) => item.name === plantName);
+    };
     const handlePlantsClick = (e) => {
         e.preventDefault();
         setShowPlants(true); // Set showAboutUs to true when "About Us" link is clicked
@@ -321,9 +324,7 @@ function ProductList({ onHomeClick }) {
                                 {/* Display other plant details like description and cost */}
                                 <div className="product-description">{plant.description}</div> {/* Display plant description */}
                                 <div className="product-cost">{plant.cost}</div>
-                                    <button className={`product-button ${addedToCart[plant.name] ? 'added-to-cart' : ''}`} disabled={addedToCart[plant.name]}
-                                        onClick={() => handleAddToCart(plant)}>{addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
-                                    </button> {/* Handle adding plant to cart */}
+                                <button className={`product-button ${isItemInCart(plant.name) ? 'added-to-cart' : ''}`} disabled={isItemInCart(plant.name)} onClick={() => handleAddToCart(plant)}>{isItemInCart(plant.name) ? 'Added to Cart' : 'Add to Cart'}</button>
                                 </div>
                             ))}
                             </div>
