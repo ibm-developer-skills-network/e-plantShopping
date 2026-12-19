@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
-import CartItem from './CartItem';
+import cartItem from './CartItem';
 import { addItem } from './CartSlice.jsx';
 import { useSelector, useDispatch } from 'react-redux';
 function ProductList({ onHomeClick }) {
-    const [dispatch] = useDispatch();
-    const [cartItems] = useSelector((state) => state.cart.items); 
+    const dispatch = useDispatch();
+    const cartItems = useSelector((state) => state.cart.items); 
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({});
@@ -257,7 +257,7 @@ function ProductList({ onHomeClick }) {
   };
     const calculateTotalQuantity = () => {
         return cartItems
-        ? CartItems.reduce((total, item) => total + item.quantity, 0)
+        ? cartItems.reduce((total, item) => total + item.quantity, 0)
       : 0;
 
     }
