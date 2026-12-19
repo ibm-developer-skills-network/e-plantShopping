@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
 import { addItem } from './CartSlice.jsx';
+import { useSelector, useDispatch } from 'react-redux';
 function ProductList({ onHomeClick }) {
     const [dispatch] = useDispatch();
     const [cartItems] = useSelector((state) => state.cart.items); 
