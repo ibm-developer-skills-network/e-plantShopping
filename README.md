@@ -1,9 +1,50 @@
-e-plantShopping website
-uses redux, react and vite to host
-Welcome to Paradise Nursery, where green meets serenity!
+# Paradise Nursery (`e-plantShopping`)
 
-At Paradise Nursery, we are passionate about bringing nature closer to you. Our mission is to provide a wide range of high-quality plants that not only enhance the beauty of your surroundings but also contribute to a healthier and more sustainable lifestyle. From air-purifying plants to aromatic fragrant ones, we have something for every plant enthusiast.
+A React and Redux Toolkit shopping cart application for **Paradise Nursery**, where users can browse indoor plants by category, add items to a global shopping cart, adjust quantities, and view real-time subtotals and cart totals.
 
-Our team of experts is dedicated to ensuring that each plant meets our strict standards of quality and care. Whether you're a seasoned gardener or just starting your green journey, we're here to support you every step of the way. Feel free to explore our collection, ask questions, and let us help you find the perfect plant for your home or office.
+## Live Demo
 
-Join us in our mission to create a greener, healthier world. Visit Paradise Nursery today and experience the beauty of nature right at your doorstep.
+- **GitHub Pages:** [https://aishakhanjadoon.github.io/e-plantShopping/](https://aishakhanjadoon.github.io/e-plantShopping/)
+
+## Features
+
+- **Categorized Plant Catalog:** Browse plants organized into five categories:
+  - Air Purifying Plants
+  - Aromatic Fragrant Plants
+  - Insect Repellent Plants
+  - Medicinal Plants
+  - Low Maintenance Plants
+- **Add to Cart State:** Clicking **Add to Cart** dispatches the item to the Redux store, disables the button, and updates its label to **Added to Cart**.
+- **Live Cart Badge:** The navbar cart icon displays the total quantity of items currently in the cart.
+- **Shopping Cart Management:**
+  - Increment (`+`) and decrement (`-`) item quantities in real time (decrementing from `1` removes the item).
+  - Delete individual plant items from the cart.
+  - Automatic calculation of per-item subtotals and the overall cart total.
+  - **Continue Shopping** button to return to the product listing.
+  - **Checkout** button placeholder alert for future functionality.
+
+## Tech Stack
+
+- **Frontend:** React, Vite
+- **State Management:** Redux Toolkit (`@reduxjs/toolkit`), React Redux (`react-redux`)
+- **Styling:** CSS
+- **Deployment:** GitHub Pages (`gh-pages`)
+
+## Project Structure
+
+```text
+e-plantShopping/
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── CartItem.css
+│   ├── CartItem.jsx
+│   ├── CartSlice.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   ├── ProductList.css
+│   ├── ProductList.jsx
+│   └── store.js
+├── index.html
+├── package.json
+└── vite.config.js
