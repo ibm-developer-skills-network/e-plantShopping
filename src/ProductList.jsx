@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
-import cartItem from './CartItem';
+import CartItem from './CartItem';
 import { addItem } from './CartSlice.jsx';
 import { useSelector, useDispatch } from 'react-redux';
 function ProductList({ onHomeClick }) {
