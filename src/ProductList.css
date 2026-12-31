@@ -97,20 +97,6 @@ body {
     height: 200px; /* Adjust height for better consistency */
 }
 
-.product-button {
-    background-color: #e74c3c;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out;
-    margin-top: 10px;
-}
-
-.product-button:hover {
-    background-color: #c0392b;
-}
-
 /* Pseudo-elements - Sale badge */
 .product-card::before {
     content: "SALE";
@@ -186,13 +172,6 @@ body {
     border-right: none;
 
     
-}
-/* Add Media Query for responsiveness */
-@media (max-width: 768px) {
-    .product-card {
-        flex: 1 1 calc(50% - 20px); /* Adjust width for 2 cards per row with 20px gap on smaller screens */
-        max-width: calc(50% - 20px); /* Adjust max-width for 2 cards per row with 20px gap on smaller screens */
-    }
 }
 /* ProductList.css */
 

@@ -22,12 +22,15 @@ export const CartSlice = createSlice({
       state.items = state.items.filter(item => item.name !== action.payload);
     },
     updateQuantity: (state, action) => {
-      const { name, quantity } = action.payload; // Destructure the product name and new quantity from the action payload
-// Find the item in the cart that matches the given name
-const itemToUpdate = state.items.find(item => item.name === name);
-if (itemToUpdate) {
-  itemToUpdate.quantity = quantity; // If the item is found, update its quantity to the new value
-}
+      const { name, quantity } = action.payload;
+      if (quantity <= 0) {
+        state.items = state.items.filter(item => item.name !== name);
+        return;
+      }
+      const itemToUpdate = state.items.find(item => item.name === name);
+      if (itemToUpdate) {
+        itemToUpdate.quantity = quantity;
+      }
     },
   },
 });
