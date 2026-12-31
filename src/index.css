@@ -1,0 +1,35 @@
+:root {
+  --bg-page: #f6f8f5;
+  --bg-surface: #ffffff;
+  --green-dark: #1b4332;
+  --green-primary: #2d6a4f;
+  --green-accent: #40916c;
+  --green-light: #d8f3dc;
+  --text-primary: #18231c;
+  --text-secondary: #4a5d52;
+  --border-subtle: #dfe7e1;
+  --danger: #d94e4e;
+  --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+  --shadow-md: 0 10px 24px rgba(27, 67, 50, 0.12);
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}

@@ -55,4 +55,13 @@ describe('ProductList', () => {
     expect(addButtons[0]).not.toBeDisabled();
     expect(addButtons[0]).toHaveTextContent(/add to cart/i);
   });
+
+  it('displays total quantity across multiple items and units in the cart badge', () => {
+    renderWithStore([
+      { name: 'Snake Plant', image: 'snake.jpg', cost: '$15', quantity: 2 },
+      { name: 'Spider Plant', image: 'spider.jpg', cost: '$12', quantity: 3 },
+    ]);
+    expect(screen.getByTestId('cart-quantity-count')).toHaveTextContent('5');
+    expect(screen.getByRole('button', { name: /view shopping cart/i })).toBeInTheDocument();
+  });
 });
